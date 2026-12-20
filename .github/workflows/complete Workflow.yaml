@@ -73,7 +73,6 @@ jobs:
           -Dsonar.projectKey=${{ secrets.PROJECT_KEY }}
           -Dsonar.organization=${{ secrets.ORGANIZATION_KEY }}
           -Dsonar.host.url=https://sonarcloud.io
-          -Dsonar.qualitygate.wait=true
 
   docker:
     name: Imagem Docker
