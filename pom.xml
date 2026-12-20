@@ -10,7 +10,7 @@
 
     <name>BattleshipGame</name>
     <description>A Battleship Game player.</description>
-    <url>https://github.com/britoeabreu/Battleship2.git</url>
+    <url>https://leti-130755.github.io/DiscoveryBattleship2/</url>
 
     <developers>
         <developer>
@@ -150,29 +150,10 @@
             <version>2.4.1</version>
         </dependency>
     </dependencies>
-<reporting>
-  <outputDirectory>${project.basedir}/docs</outputDirectory>
-  <plugins>
-    <plugin>
-      <groupId>org.apache.maven.plugins</groupId>
-      <artifactId>maven-project-info-reports-plugin</artifactId>
-      <version>3.9.0</version>
-    </plugin>
-    <plugin>
-      <groupId>org.apache.maven.plugins</groupId>
-      <artifactId>maven-javadoc-plugin</artifactId>
-      <version>3.11.2</version>
-    </plugin>
-  </plugins>
-</reporting>
+
     <build>
         <plugins>
-         <plugin>
-           <groupId>org.apache.maven.plugins</groupId>
-           <artifactId>maven-site-plugin</artifactId>
-           <version>3.21.0</version>
-         </plugin>
-         <plugin>
+            <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
                 <version>${maven.compiler.version}</version>
@@ -180,9 +161,9 @@
                     <source>${maven.compiler.source}</source>
                     <target>${maven.compiler.target}</target>
                 </configuration>
-         </plugin>
+            </plugin>
 
-         <plugin>
+            <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
                 <version>3.2.4</version>
@@ -198,7 +179,7 @@
                 </executions>
             </plugin>
 
-         <plugin>
+            <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>${maven.surefire.version}</version>
@@ -207,16 +188,34 @@
                         <include>**/*Test.java</include>
                     </includes>
                 </configuration>
-         </plugin>
+            </plugin>
 
-         <plugin>
+            <!-- Gera o site do projeto (mvn site) na pasta docs -->
+            <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-site-plugin</artifactId>
-                <version>3.12.0</version>
-                <configuration>
-                    <outputDirectory>${project.basedir}/docs</outputDirectory>
-                </configuration>
-         </plugin>
+                <version>3.21.0</version>
+            </plugin>
         </plugins>
     </build>
+
+    <!-- Relatórios do site: o Javadoc fica em docs/apidocs -->
+    <reporting>
+        <outputDirectory>${project.basedir}/docs</outputDirectory>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-project-info-reports-plugin</artifactId>
+                <version>3.9.0</version>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-javadoc-plugin</artifactId>
+                <version>3.11.2</version>
+                <configuration>
+                    <doclint>none</doclint>
+                </configuration>
+            </plugin>
+        </plugins>
+    </reporting>
 </project>
