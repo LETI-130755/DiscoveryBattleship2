@@ -69,7 +69,7 @@ jobs:
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
         run: >
-          mvn -B sonar:sonar
+          mvn -B org.sonarsource.scanner.maven:sonar-maven-plugin:sonar
           -Dsonar.projectKey=${{ secrets.PROJECT_KEY }}
           -Dsonar.organization=${{ secrets.ORGANIZATION_KEY }}
           -Dsonar.host.url=https://sonarcloud.io
